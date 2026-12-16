@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <title>Сортировка акций WB</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="popup-header">
+        <img src="icons/icon-48.png" alt="" width="40" height="40">
+        <div>
+          <h1 id="title">Сортировка акций</h1>
+          <p>Раздел «Цены и скидки»</p>
+        </div>
+      </header>
+
+      <fieldset id="promotion-sort" aria-labelledby="title" disabled>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="promotionSort" value="default">
+            <span class="direction" aria-hidden="true">≡</span>
+            <span>Порядок Wildberries <small>По умолчанию</small></span>
+            <span class="indicator" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <h2>По цене</h2>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="promotionSort" value="price-asc" aria-label="По цене, сначала дешевле">
+            <span class="direction" aria-hidden="true">↑</span>
+            <span>Сначала дешевле</span>
+            <span class="indicator" aria-hidden="true"></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="promotionSort" value="price-desc" aria-label="По цене, сначала дороже">
+            <span class="direction" aria-hidden="true">↓</span>
+            <span>Сначала дороже</span>
+            <span class="indicator" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <h2>По дате окончания</h2>
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="promotionSort" value="end-asc" aria-label="По дате окончания, сначала ближайшие">
+            <span class="direction" aria-hidden="true">↑</span>
+            <span>Сначала ближайшие</span>
+            <span class="indicator" aria-hidden="true"></span>
+          </label>
+          <label class="option">
+            <input type="radio" name="promotionSort" value="end-desc" aria-label="По дате окончания, сначала поздние">
+            <span class="direction" aria-hidden="true">↓</span>
+            <span>Сначала поздние</span>
+            <span class="indicator" aria-hidden="true"></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <p class="status" id="status" role="status">Выбор сохраняется автоматически</p>
+    </main>
+  </body>
+</html>

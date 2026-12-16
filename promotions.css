@@ -13,3 +13,13 @@
 [data-wb-promotions-viewport] [data-testid="action-tooltip-action-card-test-id"] {
   flex-shrink: 0;
 }
+
+[data-wb-promotions-viewport] [data-wb-promotions-sort] {
+  display: flex;
+  flex-direction: column;
+  reading-flow: flex-visual;
+}
+
+[data-wb-promotions-viewport] [data-wb-promotions-sort] > * {
+  order: var(--wb-promotions-order, 0);
+}

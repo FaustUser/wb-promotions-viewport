@@ -1,0 +1,195 @@
+:root {
+  color-scheme: light dark;
+  --background: #f7f5fa;
+  --surface: #fff;
+  --text: #241a32;
+  --secondary: #62566d;
+  --line: #e4ddea;
+  --indicator: #91809e;
+  --accent: #7626bf;
+  --tint: #f2e7fc;
+  --selected: #f5ecff;
+  --error: #a22345;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1d1725;
+    --surface: #282031;
+    --text: #f7effc;
+    --secondary: #c7b9d1;
+    --line: #473a54;
+    --indicator: #a491b4;
+    --accent: #d7adff;
+    --tint: #3a284a;
+    --selected: #3c2751;
+    --error: #ff9aaf;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  inline-size: 320px;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 16px;
+  background: var(--background);
+  color: var(--text);
+  font: 14px/1.35 system-ui, sans-serif;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 14px;
+}
+
+.popup-header img {
+  flex: none;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.popup-header p, small, .status {
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+h2 {
+  margin: 10px 0 5px 2px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.options {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  padding: 8px 11px;
+  cursor: pointer;
+  font-weight: 550;
+}
+
+.option:first-child {
+  border-start-start-radius: 11px;
+  border-start-end-radius: 11px;
+}
+
+.option:last-child {
+  border-end-start-radius: 11px;
+  border-end-end-radius: 11px;
+}
+
+.option + .option {
+  border-block-start: 1px solid var(--line);
+}
+
+.option input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.option small {
+  display: block;
+  margin-block-start: 2px;
+  font-weight: 400;
+}
+
+.direction, .indicator {
+  display: grid;
+  place-items: center;
+}
+
+.direction {
+  block-size: 26px;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.indicator {
+  inline-size: 18px;
+  block-size: 18px;
+  border: 1px solid var(--indicator);
+  border-radius: 50%;
+}
+
+.option:has(input:enabled:not(:checked)):hover {
+  background: var(--background);
+}
+
+.option:has(input:checked) {
+  background: var(--selected);
+  color: var(--accent);
+}
+
+.option:has(input:checked) .indicator {
+  border: 2px solid var(--accent);
+}
+
+.option:has(input:checked) .indicator::before {
+  inline-size: 8px;
+  block-size: 8px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  content: "";
+}
+
+.option:has(input:focus-visible) {
+  z-index: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+fieldset:disabled .option {
+  cursor: default;
+}
+
+.status {
+  margin: 11px 2px 0;
+}
+
+.status[data-error] {
+  color: var(--error);
+}
+
+@media (forced-colors: active) {
+  .option:has(input:checked) .indicator,
+  .option:has(input:checked) .indicator::before {
+    border-color: Highlight;
+  }
+}

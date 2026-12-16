@@ -1,8 +1,13 @@
 {
   "manifest_version": 3,
   "name": "WB — список акций в пределах окна",
-  "version": "1.0.0",
-  "description": "Удерживает список акций в видимой области страницы цен и добавляет прокрутку длинным спискам.",
+  "version": "1.1.0",
+  "description": "Удерживает список акций в видимой области страницы цен и сортирует акции по цене и дате окончания.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Сортировка акций WB",
+    "default_popup": "popup.html"
+  },
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
