@@ -1,0 +1,15 @@
+[data-wb-promotions-viewport] {
+  max-inline-size: min(264px, calc(100dvw - 16px)) !important;
+  translate: var(--wb-promotions-x, 0px) var(--wb-promotions-y, 0px);
+}
+
+[data-wb-promotions-viewport] div:has(> [data-testid="action-tooltip-action-card-test-id"]) {
+  box-sizing: border-box;
+  max-block-size: var(--wb-promotions-max-height, calc(100dvh - 16px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+[data-wb-promotions-viewport] [data-testid="action-tooltip-action-card-test-id"] {
+  flex-shrink: 0;
+}

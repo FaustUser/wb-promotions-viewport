@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "WB — список акций в пределах окна",
+  "version": "1.0.0",
+  "description": "Удерживает список акций в видимой области страницы цен и добавляет прокрутку длинным спискам.",
+  "content_scripts": [
+    {
+      "matches": ["https://seller.wildberries.ru/*"],
+      "css": ["promotions.css"],
+      "js": ["promotions.js"]
+    }
+  ]
+}
